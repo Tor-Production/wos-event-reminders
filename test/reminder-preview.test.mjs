@@ -169,7 +169,7 @@ test("event test reports Discord delivery failures without recording a scheduled
 });
 
 test("dashboard preview delegates rendering and test delivery to Worker endpoints", () => {
-  assert.match(indexSource, /<h3 id="reminder-preview-title">Reminder Preview<\/h3>/);
+  assert.match(indexSource, /<h3 id="reminder-preview-title" data-i18n="preview\.heading">Reminder Preview<\/h3>/);
   assert.match(indexSource, /id="event-test-button"/);
   assert.match(appSource, /const REMINDER_PREVIEW_API_PATH = "\/api\/reminder-preview"/);
   assert.match(appSource, /const REMINDER_TEST_API_PATH = "\/api\/reminder-test"/);

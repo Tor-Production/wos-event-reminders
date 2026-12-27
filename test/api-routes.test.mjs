@@ -43,8 +43,8 @@ test("Worker recognizes canonical reminder routes and legacy event aliases", () 
 });
 
 test("frontend submits both explicit schedule types and hides the recurring interval for one-time reminders", () => {
-  assert.match(indexSource, /<option value="recurring">Recurring<\/option>/);
-  assert.match(indexSource, /<option value="one_time">One time<\/option>/);
+  assert.match(indexSource, /<option value="recurring" data-i18n="schedule\.recurring">Recurring<\/option>/);
+  assert.match(indexSource, /<option value="one_time" data-i18n="schedule\.oneTime">One time<\/option>/);
   assert.match(appSource, /schedule_type: \$\("#schedule-type"\)\.value/);
   assert.match(appSource, /classList\.toggle\("hidden", oneTime\)/);
   assert.match(appSource, /`schedule-badge \$\{event\.schedule_type\}`/);
@@ -60,13 +60,14 @@ test("frontend and Worker agree on archive, restore, and permanent-delete routes
   assert.equal(matchArchiveApiPath(`${archivePath}/invalid`), null);
   assert.match(appSource, /`\$\{ARCHIVE_API_PATH\}\/\$\{id\}`/);
   assert.match(appSource, /`\$\{ARCHIVE_API_PATH\}\/\$\{event\.id\}`/);
-  assert.match(appSource, /Reminder archived\./);
-  assert.match(appSource, /Delete permanently/);
+  assert.match(appSource, /toast\(t\("toast\.archived"\)\)/);
+  assert.match(appSource, /element\("button", "danger", t\("archive\.delete"\)\)/);
 });
 
 test("history renders the delivery type snapshot as an accessible badge", () => {
-  assert.match(indexSource, /<th>Event<\/th><th>Type<\/th><th>Scheduled<\/th>/);
-  assert.match(appSource, /delivery\.schedule_type === "one_time" \? "One time" : "Recurring"/);
+  assert.match(indexSource, /<th data-i18n="history\.event">Event<\/th><th data-i18n="history\.type">Type<\/th><th data-i18n="history\.scheduled">Scheduled<\/th>/);
+  assert.match(appSource, /const typeLabel = scheduleTypeLabel\(delivery\.schedule_type\)/);
+  assert.match(appSource, /type === "one_time" \? t\("schedule\.oneTime"\) : t\("schedule\.recurring"\)/);
   assert.match(appSource, /`schedule-badge \$\{delivery\.schedule_type\}`/);
-  assert.match(appSource, /setAttribute\("aria-label", `Reminder type: \$\{typeLabel\}`\)/);
+  assert.match(appSource, /setAttribute\("aria-label", t\("history\.typeLabel", \{ type: typeLabel \}\)\)/);
 });

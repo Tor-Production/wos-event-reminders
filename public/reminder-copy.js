@@ -1,3 +1,5 @@
+import { createTranslator } from "./i18n.js?v=9b527d4dd16c";
+
 export const COPY_SUFFIX = " (Copy)";
 export const MAX_REMINDER_NAME_LENGTH = 100;
 
@@ -32,7 +34,7 @@ export function createReminderCopyDraft(source) {
   };
 }
 
-export function createReminderDialogState(event = null, action = "save", nowMs = Date.now()) {
+export function createReminderDialogState(event = null, action = "save", nowMs = Date.now(), t = createTranslator()) {
   const restoring = action === "restore";
   const copying = action === "copy";
   const values = copying ? createReminderCopyDraft(event) : {
@@ -52,17 +54,17 @@ export function createReminderDialogState(event = null, action = "save", nowMs =
     action,
     id: copying ? "" : event?.id ?? "",
     title: restoring
-      ? "Restore reminder"
+      ? t("dialog.restore")
       : copying
-        ? "Copy reminder"
-        : event ? "Edit event" : "Add event",
-    saveLabel: restoring ? "Restore reminder" : copying ? "Save copy" : "Save event",
+        ? t("dialog.copy")
+        : event ? t("dialog.edit") : t("dialog.add"),
+    saveLabel: restoring ? t("dialog.restore") : copying ? t("dialog.saveCopy") : t("dialog.save"),
     guidance: restoring && occurrenceExpired
-      ? "This one-time occurrence has expired. Choose a future date or time before restoring it."
+      ? t("dialog.restoreExpired")
       : copying && occurrenceExpired
-        ? "This one-time occurrence has expired. Choose a future date or time before saving the copy."
+        ? t("dialog.copyExpired")
         : restoring
-          ? "Review the schedule settings before restoring this reminder."
+          ? t("dialog.review")
           : "",
     values,
   };
