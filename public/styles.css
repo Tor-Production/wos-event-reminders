@@ -135,6 +135,7 @@ button:disabled { cursor: wait; opacity: .55; }
   background: rgba(2, 15, 24, .46);
 }
 .event-name { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-weight: 800; }
+.event-name, #last-delivery { overflow-wrap: anywhere; }
 .event-card.archived { background: rgba(2, 15, 24, .3); }
 .schedule-badge {
   display: inline-flex;

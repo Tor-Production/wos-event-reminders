@@ -46,6 +46,8 @@ node --check public/reminder-copy.js
 git diff --check
 ```
 
+The [archive layout test](../test/archive-layout.test.mjs) runs with `npm test` when Chrome or Chromium is installed. Set `CHROME_PATH` to the browser executable if auto-detection skips it. Playwright Core uses a temporary profile and fixture responses for every API request. To check an uploaded build, set `ARCHIVE_PREVIEW_URL` to the staging version origin without a trailing slash and run `node --test test/archive-layout.test.mjs`. Only static assets come from staging.
+
 ## Compatibility and review
 
 - A future language selection (R03) can supply the locale at startup. Reapply dynamic data after translating the static shell, since counters, form labels and preview text change after startup.
