@@ -134,7 +134,8 @@ button:disabled { cursor: wait; opacity: .55; }
   border-radius: 14px;
   background: rgba(2, 15, 24, .46);
 }
-.event-name { display: flex; align-items: center; gap: 10px; font-weight: 800; }
+.event-name { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-weight: 800; }
+.event-name, #last-delivery { overflow-wrap: anywhere; }
 .event-card.archived { background: rgba(2, 15, 24, .3); }
 .schedule-badge {
   display: inline-flex;
@@ -151,7 +152,7 @@ button:disabled { cursor: wait; opacity: .55; }
 .status-dot.off { background: #637986; box-shadow: none; }
 .event-meta { color: var(--muted); font-size: .82rem; line-height: 1.5; }
 .event-time strong { display: block; margin-bottom: 3px; color: var(--ice); }
-.event-actions { display: flex; gap: 7px; }
+.event-actions { display: flex; flex-wrap: wrap; min-width: 0; gap: 7px; }
 .event-actions button { padding: 8px 10px; font-size: .8rem; }
 .empty { padding: 24px 10px; color: var(--muted); text-align: center; }
 .table-wrap { overflow-x: auto; }
@@ -180,7 +181,7 @@ dialog::backdrop { background: rgba(0, 7, 13, .78); backdrop-filter: blur(7px); 
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .wide { grid-column: 1 / -1; }
 .reminder-preview { padding: 15px; border: 1px solid var(--line); border-radius: 12px; background: rgba(2, 15, 24, .42); }
-.reminder-preview-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 11px; }
+.reminder-preview-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 11px; }
 .reminder-preview-heading .eyebrow { margin: 0 0 3px; }
 .reminder-preview h3 { margin: 0; font-size: .96rem; }
 .reminder-preview p { margin: 0; white-space: pre-wrap; line-height: 1.55; }

@@ -13,6 +13,8 @@ A standalone Cloudflare Worker with:
 
 This Worker and database are separate from existing Cloudflare Pages projects such as Unity Addressables hosting.
 
+See [Dashboard localization](docs/localization.md) for the six catalogs, English fallback and contributor checks.
+
 ## Prerequisites
 
 - Node.js installed.

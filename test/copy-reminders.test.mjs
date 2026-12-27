@@ -33,10 +33,10 @@ test("current non-archived reminders render a Copy button wired to copy mode", (
     appSource.indexOf("function renderDeliveries()"),
   );
 
-  assert.match(scheduleRenderer, /element\("button", "ghost", "Copy"\)/);
+  assert.match(scheduleRenderer, /element\("button", "ghost", t\("schedule\.copy"\)\)/);
   assert.match(scheduleRenderer, /openEventDialog\(event, "copy"\)/);
   assert.match(scheduleRenderer, /actions\.append\(edit, copy, archive\)/);
-  assert.doesNotMatch(archiveRenderer, /"Copy"/);
+  assert.doesNotMatch(archiveRenderer, /"Copy"|"schedule\.copy"|openEventDialog\(event, "copy"\)/);
 });
 
 test("copy mode clears the source ID and copies every editable recurring setting", () => {
